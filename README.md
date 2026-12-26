@@ -2,10 +2,25 @@
 
 Jogo original de navegador para crianças em idade pré-escolar. Superbol precisa salvar a cidade das gosmas roxas de Geleca usando seu escudo e superbolas.
 
-## Status atual
-[Jogar Superbol](https://pscfredteixeira.github.io/Superbol/). Toque ou clique nas oito gosmas roxas. Até três ficam visíveis por vez. Cada acerto rende uma estrela. Ao vencer, avance para [O Superescudo](https://pscfredteixeira.github.io/Superbol/fase2.html). Rebata cinco gosmas e siga para [O confronto final](https://pscfredteixeira.github.io/Superbol/fase3.html). Toque em Geleca cinco vezes para revelar a ilustração da turma. A gosma aguarda o toque sem penalidade. Ao fim da aventura, Jogar de novo reinicia na primeira fase. O alto-falante controla os efeitos e o balão de fala repete a instrução em navegadores compatíveis.
+## Status atual — Sprint 4 (revisão da jogabilidade)
+[Jogar Superbol](https://pscfredteixeira.github.io/Superbol/).
 
-Execute `node tests/round.cjs` para verificar a contagem, a vitória e o reinício.
+- Menu: retirados os nomes sob os personagens, preservando a identidade visual.
+- Fase 1: seis gosmas, em roxo, verde, azul, vermelho e amarelo. Apenas as roxas rendem estrelas; erros não tiram pontos. Oito acertos levam automaticamente à fase 2.
+- Fase 2: toque diretamente no Superbol com o escudo à frente. A gosma aguarda o toque, sem cronômetro. Cinco defesas levam automaticamente à fase 3.
+- Fase 3: toque no Geleca; a pose do Superbol muda durante o arremesso e a bola percorre a distância até o alvo. Cinco acertos revelam a ilustração da turma.
+- O alto-falante permite silenciar efeitos e mantém a preferência ao trocar de fase; o balão repete a instrução quando o navegador oferece síntese de voz.
+
+### Testes
+Na raiz, execute:
+```sh
+node tests/round.cjs
+node tests/flow.cjs
+node tests/shield.cjs
+node tests/final.cjs
+```
+A página técnica `tests/mobile.html` permite revisar os layouts nas dimensões 360 × 640 e 640 × 360, em um navegador de computador. O teste no tablet Android real continua necessário. Instalação e funcionamento offline permanecem no backlog original.
+
 ## Objetivo do MVP
 Uma aventura curta de três fases, com comandos de um toque, personagens grandes, instruções em português, recompensas visuais, sem cronômetro punitivo, vidas limitadas, anúncios, compras, cadastro ou coleta de dados. Prioridade: tablets Android antigos em modo paisagem, com suporte também a telas verticais e computador.
 
@@ -15,7 +30,7 @@ Uma aventura curta de três fases, com comandos de um toque, personagens grandes
 | --- | --- | --- |
 | 0 — Planejamento | Visão, backlog, arquitetura e critérios de aceite | Escopo do MVP documentado e cada sprint registrada como issue |
 | 1 — Primeiro nível jogável | Menu, ciclo de jogo, personagem, cenário e caça às gosmas | Iniciar com um toque, acertar 8 gosmas, concluir e jogar de novo sem recarregar |
-| 2 — Superescudo | Segunda fase: rebater 5 bolas de gosma com um botão grande | Toda gosma pode ser rebatida; sem perder vidas; transição entre fases |
+| 2 — Superescudo | Segunda fase: rebater 5 bolas de gosma tocando no Superbol | Toda gosma pode ser rebatida; sem perder vidas; transição entre fases |
 | 3 — Confronto com Geleca | Terceira fase: lançar superbolas tocando em Geleca | 5 acertos, tela de vitória, replay da aventura, progressão nas 3 fases |
 | 4 — Acabamento e publicação | Áudio, instruções faladas, offline, ícone e GitHub Pages | Experiência completa em Android, som desligável, carregamento e instalação quando suportados |
 | 5 — Validação e melhorias | Teste no tablet real e feedback da criança | Corrigir problemas de toque, legibilidade e velocidade; aprovar versão 1.0 |

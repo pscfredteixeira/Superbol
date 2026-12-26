@@ -1,11 +1,14 @@
-/* Sprint 1: oito gosmas, três simultâneas, sem tempo limite. ES5. */
+/* Sprint 1: oito gosmas roxas misturadas a quatro outras cores, sem tempo limite. ES5. */
 (function(root,factory){
   var Round=factory();
   if(typeof module==='object'&&module.exports){module.exports=Round;return;}
   root.SuperbolRound=Round;
   var doc=root.document;
-  var score=doc.getElementById('score'),stars=doc.getElementById('stars'),victory=doc.getElementById('victory'),replay=doc.getElementById('replay'),voice=doc.getElementById('voice'),full=doc.getElementById('fullscreen'),round=new Round(),buttons=[],pops=[];
+  var score=doc.getElementById('score'),stars=doc.getElementById('stars'),voice=doc.getElementById('voice'),full=doc.getElementById('fullscreen'),round=new Round(),buttons=[],pops=[];
   var audio, muted=false, mute=doc.getElementById('mute');
+  try{muted=root.sessionStorage.getItem('superbol-muted')==='1';}catch(e){}
+  function syncMute(){mute.textContent=muted?'🔇':'🔊';mute.setAttribute('aria-pressed',String(muted));mute.setAttribute('aria-label',muted?'Ativar sons':'Silenciar sons');voice.disabled=muted;}
+  syncMute();
   function effect(){
     if(muted)return;
     try{
@@ -28,18 +31,45 @@
   }
   mute.addEventListener('click',function(){
     muted=!muted;
-    mute.textContent=muted?'🔇':'🔊';
-    mute.setAttribute('aria-pressed',String(muted));
-    mute.setAttribute('aria-label',muted?'Ativar sons':'Silenciar sons');
-    voice.disabled=muted;
+    syncMute();
+    try{root.sessionStorage.setItem('superbol-muted',muted?'1':'0');}catch(e){}
     if(muted&&root.speechSynthesis)root.speechSynthesis.cancel();
     if(!muted)effect();
   });
-  function render(){score.textContent=round.hits+' / '+round.goal;var s=[];for(var i=0;i<round.goal;i++)s.push(i<round.hits?'★':'☆');stars.textContent=s.join(' ');for(var slot=0;slot<6;slot++){buttons[slot].hidden=round.active.indexOf(slot)===-1;}victory.hidden=!round.won;}
-  function hit(slot,event){if(!round.hit(slot))return;effect();var p=pops[slot];p.className='pop';void p.offsetWidth;p.className='pop active';render();if(round.won)replay.focus();else if(event&&event.detail===0){buttons[round.active[0]].focus();}}
+  var instruction=doc.getElementById('instruction-text'),hintTimer;
+  function render(){
+    score.textContent=round.hits+' / '+round.goal;
+    var starsText=[],colors=['verde','amarela','azul','vermelha'],decoy=round.hits;
+    for(var i=0;i<round.goal;i++)starsText.push(i<round.hits?'★':'☆');
+    stars.textContent=starsText.join(' ');
+    for(var slot=0;slot<6;slot++){
+      var purple=round.active.indexOf(slot)!==-1;
+      var color=purple?'roxa':colors[(decoy++)%colors.length];
+      buttons[slot].hidden=round.won;
+      buttons[slot].setAttribute('data-color',color);
+      buttons[slot].setAttribute('aria-label','Gosma '+color);
+    }
+  }
+  function hit(slot,event){
+    if(round.won)return;
+    if(!round.hit(slot)){
+      var wrong=buttons[slot];
+      wrong.className='slime';void wrong.offsetWidth;wrong.className='slime wrong';
+      instruction.textContent='Só as roxas! 💜';
+      if(hintTimer)root.clearTimeout(hintTimer);
+      hintTimer=root.setTimeout(function(){instruction.textContent='Toque apenas nas gosmas roxas!';},1000);
+      return;
+    }
+    effect();
+    if(hintTimer)root.clearTimeout(hintTimer);
+    instruction.textContent=round.won?'Muito bem! ★':'Toque apenas nas gosmas roxas!';
+    var p=pops[slot];p.className='pop';void p.offsetWidth;p.className='pop active';
+    render();
+    if(round.won)root.setTimeout(function(){root.location.replace('fase2.html');},650);
+    else if(event&&event.detail===0)buttons[round.active[0]].focus();
+  }
   for(var i=0;i<6;i++){buttons[i]=doc.getElementById('slime'+i);pops[i]=doc.getElementById('pop'+i);(function(slot){buttons[slot].addEventListener('click',function(e){hit(slot,e);});})(i);}
-  replay.addEventListener('click',function(){round.reset();for(var i=0;i<6;i++)pops[i].className='pop';render();buttons[round.active[0]].focus();});
-  voice.addEventListener('click',function(){if(!root.speechSynthesis||!root.SpeechSynthesisUtterance)return;try{root.speechSynthesis.cancel();var u=new root.SpeechSynthesisUtterance('Toque nas gosmas roxas! Encontre as oito gosmas e salve a cidade.');u.lang='pt-BR';u.rate=.9;var vs=root.speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(/^pt[-_]BR/i.test(vs[i].lang)){u.voice=vs[i];break;}}root.speechSynthesis.speak(u);}catch(e){}});
+  voice.addEventListener('click',function(){if(!root.speechSynthesis||!root.SpeechSynthesisUtterance)return;try{root.speechSynthesis.cancel();var u=new root.SpeechSynthesisUtterance('Toque apenas nas gosmas roxas! As de outras cores podem ficar. Encontre oito gosmas roxas.');u.lang='pt-BR';u.rate=.9;var vs=root.speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(/^pt[-_]BR/i.test(vs[i].lang)){u.voice=vs[i];break;}}root.speechSynthesis.speak(u);}catch(e){}});
   if(!root.speechSynthesis||!root.SpeechSynthesisUtterance)voice.hidden=true;
   var el=doc.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen||el.msRequestFullscreen,exit=doc.exitFullscreen||doc.webkitExitFullscreen||doc.mozCancelFullScreen||doc.msExitFullscreen;
   if(!req)full.disabled=true;else full.addEventListener('click',function(){try{if(doc.fullscreenElement||doc.webkitFullscreenElement){if(exit)exit.call(doc);}else{var p=req.call(el);if(p&&p.catch)p.catch(function(){});}}catch(e){}});
@@ -51,7 +81,7 @@
 })(typeof window!=='undefined'?window:this,function(){
   function Round(rng){this.rng=rng||Math.random;this.goal=8;this.reset();}
   Round.prototype.reset=function(){this.hits=0;this.won=false;this.active=[];this.fill(-1);};
-  Round.prototype.fill=function(excluded){var count=Math.min(3,this.goal-this.hits);while(this.active.length<count){var free=[];for(var i=0;i<6;i++)if(i!==excluded&&this.active.indexOf(i)===-1)free.push(i);if(!free.length)break;this.active.push(free[Math.floor(this.rng()*free.length)]);}};
+  Round.prototype.fill=function(excluded){var count=Math.min(2,this.goal-this.hits);while(this.active.length<count){var free=[];for(var i=0;i<6;i++)if(i!==excluded&&this.active.indexOf(i)===-1)free.push(i);if(!free.length)break;this.active.push(free[Math.floor(this.rng()*free.length)]);}};
   Round.prototype.hit=function(slot){var i=this.active.indexOf(slot);if(this.won||i<0)return false;this.active.splice(i,1);this.hits++;this.won=this.hits===this.goal;if(!this.won)this.fill(slot);return true;};
   return Round;
 });

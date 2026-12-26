@@ -14,7 +14,9 @@ for(let i=1;i<=5;i++){
  els.target.click();els.target.click();
  assert.equal(queue.length,2);
  assert.equal(els.ball.hidden,false);
+ assert.match(els["throw-hero"].className,/throwing/);
  queue.shift()();queue.shift()();
+ assert.equal(els["throw-hero"].className,"character hero");
  assert.equal(els.score.textContent,i+' / 5');
  assert.equal(els.victory.hidden,i!==5);
 }

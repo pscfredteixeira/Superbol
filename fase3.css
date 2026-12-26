@@ -9,3 +9,11 @@
 @keyframes fall{to{transform:translateY(110vh) rotate(650deg)}}
 @media(orientation:portrait){.field .hero{width:29%;height:40%;left:0}.field .hero span{display:none}#target{width:39%;height:35%}}
 @media(prefers-reduced-motion:reduce){#party i{animation:none}#ball.kick{transition:none}}
+#throw-hero{justify-content:flex-end}
+#throw-art{display:none}
+#throw-hero.throwing #hero-art{display:none}
+#throw-hero.throwing #throw-art{display:block}
+#throw-hero.throwing{filter:drop-shadow(0 0 8px #ffe376)}
+#ball{z-index:4}
+#target:disabled{cursor:default}
+@media(orientation:portrait){#throw-hero{width:43%;height:45%}}

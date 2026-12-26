@@ -3,9 +3,12 @@
   var doc=root.document;
   function get(id){return doc.getElementById(id);}
   var voice=get('voice'),full=get('fullscreen'),shield=get('shield'),shot=get('shot'),
-      score=get('score'),stars=get('stars'),victory=get('victory'),replay=get('replay'),
+      score=get('score'),stars=get('stars'),
       flash=get('flash'),round={hits:0},returning=false;
   var audio, muted=false, mute=doc.getElementById('mute');
+  try{muted=root.sessionStorage.getItem('superbol-muted')==='1';}catch(e){}
+  function syncMute(){mute.textContent=muted?'🔇':'🔊';mute.setAttribute('aria-pressed',String(muted));mute.setAttribute('aria-label',muted?'Ativar sons':'Silenciar sons');voice.disabled=muted;}
+  syncMute();
   function effect(){
     if(muted)return;
     try{
@@ -28,14 +31,12 @@
   }
   mute.addEventListener('click',function(){
     muted=!muted;
-    mute.textContent=muted?'🔇':'🔊';
-    mute.setAttribute('aria-pressed',String(muted));
-    mute.setAttribute('aria-label',muted?'Ativar sons':'Silenciar sons');
-    voice.disabled=muted;
+    syncMute();
+    try{root.sessionStorage.setItem('superbol-muted',muted?'1':'0');}catch(e){}
     if(muted&&root.speechSynthesis)root.speechSynthesis.cancel();
     if(!muted)effect();
   });
-  voice.addEventListener('click',function(){if(!root.speechSynthesis||!root.SpeechSynthesisUtterance)return;try{root.speechSynthesis.cancel();var u=new root.SpeechSynthesisUtterance('Toque no escudo para rebater as cinco gosmas!');u.lang='pt-BR';u.rate=.9;var vs=root.speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(/^pt[-_]BR/i.test(vs[i].lang)){u.voice=vs[i];break;}}root.speechSynthesis.speak(u);}catch(e){}});
+  voice.addEventListener('click',function(){if(!root.speechSynthesis||!root.SpeechSynthesisUtterance)return;try{root.speechSynthesis.cancel();var u=new root.SpeechSynthesisUtterance('Toque no Superbol para rebater as cinco gosmas com seu escudo!');u.lang='pt-BR';u.rate=.9;var vs=root.speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(/^pt[-_]BR/i.test(vs[i].lang)){u.voice=vs[i];break;}}root.speechSynthesis.speak(u);}catch(e){}});
   if(!root.speechSynthesis||!root.SpeechSynthesisUtterance)voice.hidden=true;
   var el=doc.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen||el.msRequestFullscreen,exit=doc.exitFullscreen||doc.webkitExitFullscreen||doc.mozCancelFullScreen||doc.msExitFullscreen;
   if(!req)full.disabled=true;else full.addEventListener('click',function(){try{if(doc.fullscreenElement||doc.webkitFullscreenElement){if(exit)exit.call(doc);}else{var p=req.call(el);if(p&&p.catch)p.catch(function(){});}}catch(e){}});
@@ -48,38 +49,54 @@
     score.textContent=round.hits+' / 5';
     stars.textContent='★★★★★☆☆☆☆☆'.slice(5-round.hits,10-round.hits);
   }
+  var field=get('field'),heroArt=get('hero-art'),villainArt=get('villain-art'),instruction=get('instruction-text'),flightTimer;
+  function point(image,x,y,fallback){
+    if(!image||!image.getBoundingClientRect||!field.getBoundingClientRect)return fallback;
+    var f=field.getBoundingClientRect(),r=image.getBoundingClientRect();
+    if(!f.width||!f.height||!r.width||!r.height)return fallback;
+    return {x:100*(r.left+r.width*x-f.left)/f.width,y:100*(r.top+r.height*y-f.top)/f.height};
+  }
+  function setPos(el,pos){el.style.left=pos.x+'%';el.style.top=pos.y+'%';}
+  function enemy(){return point(villainArt,.45,.40,{x:82,y:46});}
+  function hero(){return point(heroArt,.81,.56,{x:30,y:58});}
   function launch(){
     shot.className='shot';
+    setPos(shot,enemy());
     void shot.offsetWidth;
     shot.className='shot flying';
+    setPos(shot,hero());
     returning=false;
     shield.disabled=false;
+    shield.className='character hero shield-hero';
   }
   function defend(){
     if(returning||round.hits>=5)return;
     returning=true;
     shield.disabled=true;
+    shield.className='character hero shield-hero defending';
     round.hits++;
     draw();
     effect();
     shot.className='shot reflected';
+    setPos(shot,enemy());
+    setPos(flash,hero());
     flash.className='burst';
+    instruction.textContent=round.hits===5?'Superdefesa! ★':'Boa! Toque no Superbol!';
     root.setTimeout(function(){
       flash.className='';
       if(round.hits===5){
-        victory.hidden=false;
-        replay.focus();
-      }else launch();
-    },650);
-  }
-  function start(){
-    round.hits=0;
-    victory.hidden=true;
-    draw();
-    launch();
+        root.location.replace('fase3.html');
+      }else{
+        instruction.textContent='Toque no Superbol para defender!';
+        launch();
+      }
+    },700);
   }
   shield.addEventListener('click',defend);
-  replay.addEventListener('click',function(){start();shield.focus();});
-  city();
-  start();
+  city();draw();launch();
+  // Once the graphics load, align the attack with the shield in its current layout.
+  function realign(){if(!returning&&round.hits<5){if(heroArt.complete&&villainArt.complete)launch();}}
+  if(heroArt.addEventListener)heroArt.addEventListener('load',realign);
+  if(villainArt.addEventListener)villainArt.addEventListener('load',realign);
+  if(root.addEventListener)root.addEventListener('resize',realign);
 })(window);

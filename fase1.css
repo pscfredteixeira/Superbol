@@ -6,3 +6,17 @@
 @media(max-height:360px){.win img{display:none}}
 .victory{background:rgba(11,32,72,.91)}
 .slime:focus:not(:focus-visible){outline:0}
+/* Sprint 4: cores legíveis em qualquer navegador, sem depender de filtros. */
+.slime[data-color="verde"] .blob{background:linear-gradient(160deg,#cbffb8,#76dc50 35%,#299531 78%,#176c28);border-color:#216b29;box-shadow:0 6px #20592c,0 8px 3px #34435b55}
+.slime[data-color="verde"] .blob:before,.slime[data-color="verde"] .blob:after{background:#329d37;border-color:#216b29}
+.slime[data-color="amarela"] .blob{background:linear-gradient(160deg,#ffffc8,#ffe954 35%,#e5b92b 78%,#be8f12);border-color:#a57816;box-shadow:0 6px #805f18,0 8px 3px #34435b55}
+.slime[data-color="amarela"] .blob:before,.slime[data-color="amarela"] .blob:after{background:#e7b72a;border-color:#a57816}
+.slime[data-color="azul"] .blob{background:linear-gradient(160deg,#c1f6ff,#4fc4ff 35%,#1685db 78%,#1762aa);border-color:#195a9a;box-shadow:0 6px #1b4d85,0 8px 3px #34435b55}
+.slime[data-color="azul"] .blob:before,.slime[data-color="azul"] .blob:after{background:#1988d8;border-color:#195a9a}
+.slime[data-color="vermelha"] .blob{background:linear-gradient(160deg,#ffc0b8,#ff7062 35%,#df4237 78%,#af241e);border-color:#912d25;box-shadow:0 6px #772820,0 8px 3px #34435b55}
+.slime[data-color="vermelha"] .blob:before,.slime[data-color="vermelha"] .blob:after{background:#df4237;border-color:#912d25}
+.slime.wrong .blob{animation:gentle-shake .32s ease-in-out}
+@keyframes gentle-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.field .slime{touch-action:manipulation}
+@media(orientation:portrait){.arena{bottom:35%}}
+@media(max-height:390px) and (orientation:landscape){.field .slime{min-height:48px}}

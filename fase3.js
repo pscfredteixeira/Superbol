@@ -6,6 +6,9 @@
       score=get('score'),stars=get('stars'),victory=get('victory'),party=get('party'),
       flash=get('flash'),round={hits:0},returning=false;
   var audio, muted=false, mute=doc.getElementById('mute');
+  try{muted=root.sessionStorage.getItem('superbol-muted')==='1';}catch(e){}
+  function syncMute(){mute.textContent=muted?'🔇':'🔊';mute.setAttribute('aria-pressed',String(muted));mute.setAttribute('aria-label',muted?'Ativar sons':'Silenciar sons');voice.disabled=muted;}
+  syncMute();
   function effect(){
     if(muted)return;
     try{
@@ -28,10 +31,8 @@
   }
   mute.addEventListener('click',function(){
     muted=!muted;
-    mute.textContent=muted?'🔇':'🔊';
-    mute.setAttribute('aria-pressed',String(muted));
-    mute.setAttribute('aria-label',muted?'Ativar sons':'Silenciar sons');
-    voice.disabled=muted;
+    syncMute();
+    try{root.sessionStorage.setItem('superbol-muted',muted?'1':'0');}catch(e){}
     if(muted&&root.speechSynthesis)root.speechSynthesis.cancel();
     if(!muted)effect();
   });
@@ -49,7 +50,8 @@
     stars.textContent='★★★★★☆☆☆☆☆'.slice(5-round.hits,10-round.hits);
   }
 
-  var spots=[[76,48],[43,25],[56,75],[81,24],[49,54]];
+  var hero=get('throw-hero'),throwArt=get('throw-art'),field=get('field');
+  var spots=[[76,48],[43,25],[66,75],[81,24],[52,54]];
   function place(){
     var spot=spots[round.hits];
     target.style.left=spot[0]+'%';
@@ -75,8 +77,17 @@
     var spot=spots[round.hits];
     ball.hidden=false;
     ball.className='';
-    ball.style.left='15%';
-    ball.style.top='72%';
+    hero.className='character hero throwing';
+    var origin={x:22,y:66};
+    if(throwArt.getBoundingClientRect&&field.getBoundingClientRect){
+      var f=field.getBoundingClientRect(),r=throwArt.getBoundingClientRect();
+      if(f.width&&f.height&&r.width&&r.height){
+        origin.x=100*(r.left+.92*r.width-f.left)/f.width;
+        origin.y=100*(r.top+.36*r.height-f.top)/f.height;
+      }
+    }
+    ball.style.left=origin.x+'%';
+    ball.style.top=origin.y+'%';
     void ball.offsetWidth;
     ball.className='kick';
     ball.style.left=spot[0]+'%';
@@ -93,6 +104,7 @@
     },430);
     root.setTimeout(function(){
       flash.className='';
+      hero.className='character hero';
       if(round.hits===5){celebrate();return;}
       target.style.opacity='1';
       place();
