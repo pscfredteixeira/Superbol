@@ -13,6 +13,8 @@ Jogo original de navegador para crianças em idade pré-escolar. Superbol precis
 
 - Layout adaptado à altura visível do Safari no iPhone, barras de navegação e áreas seguras, preservando o suporte ao Android.
 
+- Sprint 4.2: as cinco gosmas são PNGs com a mesma proporção (240 × 220) e corpo opaco; os desenhos originais dos heróis continuam intactos. As imagens são exibidas sem animação nem gradientes CSS, para evitar falhas de renderização e deformação no Safari.
+
 ### Testes
 Na raiz, execute:
 ```sh

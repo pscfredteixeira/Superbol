@@ -19,7 +19,7 @@ for(let n=0;n<10;n++){
     queue.shift()();
     if(i<5)assert(!/defending/.test(els.shield.className));
   }
-  assert.deepEqual(routes,['fase3.html?v=4.1']);
+  assert.deepEqual(routes,['fase3.html?v=4.2']);
   assert.equal(els.stars.textContent,'★★★★★');
   els.shield.click();
   assert.equal(queue.length,0);

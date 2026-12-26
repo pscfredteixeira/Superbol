@@ -3,7 +3,7 @@
 .shot{position:absolute;left:86%;width:24vmin;height:20vmin;max-width:136px;max-height:114px;transform:translate(-50%,-50%);transition:left .52s ease-out}
 .shot.flying{left:12%;transition:left 3.8s linear}
 .shot.reflected{left:95%}
-.shot .blob{display:block;height:100%}
+.shot-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 #flash{position:absolute;left:24%;top:25%;color:#ffdf50;font-size:15vmin;opacity:0;text-shadow:0 3px #b87000}
 #flash.burst{animation:pop .6s ease-out}
 footer{text-align:center;background:linear-gradient(#204689,#172954);padding:5px 0 13px;border-top:3px solid #ffdb60}

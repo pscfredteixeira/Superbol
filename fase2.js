@@ -90,7 +90,7 @@
     root.setTimeout(function(){
       flash.className='';
       if(round.hits===5){
-        root.location.replace('fase3.html?v=4.1');
+        root.location.replace('fase3.html?v=4.2');
       }else{
         instruction.textContent='Toque no Superbol para defender!';
         launch();
