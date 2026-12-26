@@ -20,3 +20,37 @@
 .field .slime{touch-action:manipulation}
 @media(orientation:portrait){.arena{bottom:35%}}
 @media(max-height:390px) and (orientation:landscape){.field .slime{min-height:48px}}
+
+/* iPhone Safari: use the visible viewport, including changes to browser bars. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{height:100%;padding:0}
+@supports(height:100dvh){body{height:100dvh}}
+@supports(padding:env(safe-area-inset-top)){body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}}
+.mission{min-height:0;max-height:100%}
+.field .character img{max-height:100%}
+@media(orientation:portrait){
+  .arena{top:3%;bottom:36%;left:5%;right:5%}
+  .slime-field .character{height:31%;bottom:2%}
+  .slime{width:89%;height:88%;max-height:120px}
+  .slime .blob{height:80%}
+  .mission-footer{min-height:38px}
+  .utility{min-width:44px;width:44px;height:44px}
+}
+@media(orientation:portrait) and (max-width:360px){
+  .utility{min-width:40px;width:40px;height:42px}
+}
+@media(orientation:landscape) and (max-height:350px){
+  .mission{border-width:2px}
+  .hud{min-height:40px;padding:2px 6px}
+  .utility{width:36px;min-width:36px;height:34px}
+  .instruction{min-height:28px;font-size:15px}
+  .mission-footer{min-height:25px}
+  .slime{min-height:38px}
+}
+@media(orientation:portrait) and (max-width:430px){
+  .stage-title{display:block;margin-left:7px}
+  .stage-title>span{display:none}
+  .stage-title small{font-size:11px;letter-spacing:0;margin-top:0}
+  .score{margin-left:auto;margin-right:0}
+}
+@media(max-width:340px){.stage-title{display:none}.score{margin-right:auto}}

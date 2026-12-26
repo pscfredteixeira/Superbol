@@ -20,5 +20,5 @@ assert(!els.victory);
 assert(slimes.every(s=>s.hidden));
 assert.equal(queue.size,1);
 [...queue.values()][0]();
-assert.deepEqual(routes,['fase2.html']);
+assert.deepEqual(routes,['fase2.html?v=4.1']);
 console.log('OK cinco cores, erros sem punição, 8 acertos, som persistente e avanço automático');

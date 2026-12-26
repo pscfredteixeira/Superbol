@@ -2,6 +2,6 @@
 <html lang="pt-BR">
 <head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Superbol — QA responsivo</title>
 <style>body{font:16px Arial,sans-serif;background:#e9edf4;text-align:center;margin:12px}button{padding:10px;margin:4px}iframe{display:block;margin:12px auto;border:2px solid #27476b;max-width:none;box-sizing:content-box}</style></head>
-<body><h1>QA responsivo</h1><button id="portrait">360 × 640</button><button id="landscape">640 × 360</button>
-<iframe title="Jogo em tela reduzida" id="device" src="../index.html" width="360" height="640" allowfullscreen></iframe>
-<script>var device=document.getElementById('device');function size(w,h){device.width=w;device.height=h;}document.getElementById('portrait').onclick=function(){size(360,640);};document.getElementById('landscape').onclick=function(){size(640,360);};</script></body></html>
+<body><h1>QA responsivo</h1><button id="portrait">360 × 640</button><button id="landscape">640 × 360</button><button id="iphone">iPhone 390 × 650</button><button id="iphone-landscape">iPhone 844 × 320</button>
+<iframe title="Jogo em tela reduzida" id="device" src="../index.html?v=4.1" width="360" height="640" allowfullscreen></iframe>
+<script>var device=document.getElementById('device');function size(w,h){device.width=w;device.height=h;}document.getElementById('portrait').onclick=function(){size(360,640);};document.getElementById('landscape').onclick=function(){size(640,360);};document.getElementById("iphone").onclick=function(){size(390,650);};document.getElementById("iphone-landscape").onclick=function(){size(844,320);};</script></body></html>

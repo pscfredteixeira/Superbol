@@ -21,17 +21,27 @@ footer{text-align:center;background:linear-gradient(#204689,#172954);padding:5px
 /* Directly tap the defending hero. The image is the interaction surface. */
 .field .shield-hero{border:0;background:transparent;padding:0;pointer-events:auto;cursor:pointer;z-index:2;width:36%;height:96%;left:2%;bottom:2%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .field .shield-hero img{display:block;max-width:100%;max-height:86%;width:auto;height:auto;filter:drop-shadow(0 0 7px #fff4a1) drop-shadow(0 4px 3px #1a365780)}
-.field .shield-hero .touch-hint{font-size:15px;background:#fff1a4;color:#2b3150;border-color:#ffdc54;animation:hint-pulse 1.7s ease-in-out infinite;box-shadow:0 3px #7a5d16}
+
 .field .shield-hero:disabled{background:transparent;cursor:default}
 .field .shield-hero.defending img{filter:drop-shadow(0 0 13px #fff) drop-shadow(0 0 20px #ffd93c);transform:scale(1.04)}
-.field .shield-hero.defending .touch-hint{opacity:.6;animation:none}
-@keyframes hint-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+
 .field .shot{z-index:3;pointer-events:none;left:80%;top:48%;width:15vmin;height:12vmin;min-width:40px;min-height:34px;max-width:110px;max-height:90px;transition:none}
 .field .shot.flying{transition:left 3.6s linear,top 3.6s linear}
 .field .shot.reflected{transition:left .52s ease-out,top .52s ease-out}
 #flash{z-index:4;pointer-events:none;transform:translate(-50%,-50%)}
-@media(orientation:portrait){.field .shield-hero{width:55%;height:58%;bottom:1%;left:0}.field #villain{width:44%;height:38%;right:2%;bottom:auto;top:3%;justify-content:flex-start}.field #villain img{max-height:84%}.field .shield-hero .touch-hint{font-size:13px}.field .shot{width:18vw;height:15vw}}
-@media(max-height:390px) and (orientation:landscape){.field .shield-hero .touch-hint{font-size:12px;padding:4px 8px}}
-@media(prefers-reduced-motion:reduce){.field .shield-hero .touch-hint{animation:none}.field .shot.flying,.field .shot.reflected{transition:none}}
+@media(orientation:portrait){.field .shield-hero{width:55%;height:58%;bottom:1%;left:0}.field #villain{width:44%;height:38%;right:2%;bottom:auto;top:3%;justify-content:flex-start}.field #villain img{max-height:84%}.field .shot{width:18vw;height:15vw}}
+
+@media(prefers-reduced-motion:reduce){.field .shot.flying,.field .shot.reflected{transition:none}}
 .field #shield{min-height:0;padding:0}
 .field #shield:disabled{background:transparent;transform:none}
+
+/* The hero himself is the only defense control, with two preloaded poses. */
+.field #shield{-webkit-appearance:none;appearance:none;border-radius:0;justify-content:flex-end}
+.field #shield img{max-height:100%;display:block}
+.field #shield #defense-art{display:none}
+.field #shield.defending #hero-art{display:none}
+.field #shield.defending #defense-art{display:block}
+.field #shield:focus:not(:focus-visible){outline:none}
+.field #shield.defending img{transform:none;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 12px #ffe46d)}
+@media(orientation:portrait){.field #shield{height:48%;width:55%;bottom:2%}.field #villain img{max-height:100%}}

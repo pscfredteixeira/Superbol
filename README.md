@@ -5,11 +5,13 @@ Jogo original de navegador para crianças em idade pré-escolar. Superbol precis
 ## Status atual — Sprint 4 (revisão da jogabilidade)
 [Jogar Superbol](https://pscfredteixeira.github.io/Superbol/).
 
-- Menu: retirados os nomes sob os personagens, preservando a identidade visual.
+- Menu e fases: retirados os nomes sob os personagens, preservando a identidade visual.
 - Fase 1: seis gosmas, em roxo, verde, azul, vermelho e amarelo. Apenas as roxas rendem estrelas; erros não tiram pontos. Oito acertos levam automaticamente à fase 2.
-- Fase 2: toque diretamente no Superbol com o escudo à frente. A gosma aguarda o toque, sem cronômetro. Cinco defesas levam automaticamente à fase 3.
+- Fase 2: toque diretamente na imagem do Superbol em pose normal; ele ergue o escudo à frente por um instante, rebate a gosma e retorna à pose normal. Sem botão adicional. A gosma aguarda o toque, sem cronômetro. Cinco defesas levam automaticamente à fase 3.
 - Fase 3: toque no Geleca; a pose do Superbol muda durante o arremesso e a bola percorre a distância até o alvo. Cinco acertos revelam a ilustração da turma.
 - O alto-falante permite silenciar efeitos e mantém a preferência ao trocar de fase; o balão repete a instrução quando o navegador oferece síntese de voz.
+
+- Layout adaptado à altura visível do Safari no iPhone, barras de navegação e áreas seguras, preservando o suporte ao Android.
 
 ### Testes
 Na raiz, execute:

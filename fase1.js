@@ -65,7 +65,7 @@
     instruction.textContent=round.won?'Muito bem! ★':'Toque apenas nas gosmas roxas!';
     var p=pops[slot];p.className='pop';void p.offsetWidth;p.className='pop active';
     render();
-    if(round.won)root.setTimeout(function(){root.location.replace('fase2.html');},650);
+    if(round.won)root.setTimeout(function(){root.location.replace('fase2.html?v=4.1');},650);
     else if(event&&event.detail===0)buttons[round.active[0]].focus();
   }
   for(var i=0;i<6;i++){buttons[i]=doc.getElementById('slime'+i);pops[i]=doc.getElementById('pop'+i);(function(slot){buttons[slot].addEventListener('click',function(e){hit(slot,e);});})(i);}

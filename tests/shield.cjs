@@ -8,6 +8,8 @@ for(let n=0;n<10;n++){
   vm.runInNewContext(fs.readFileSync('fase2.js','utf8'),{window});
   assert.equal(els.score.textContent,'0 / 5');
   assert(!els.victory);
+  assert(els['defense-art']);
+  assert(!/defending/.test(els.shield.className));
   for(let i=1;i<=5;i++){
     els.shield.click();els.shield.click();
     assert.equal(els.score.textContent,i+' / 5');
@@ -15,8 +17,9 @@ for(let n=0;n<10;n++){
     assert.equal(queue.length,1);
     assert.equal(routes.length,0);
     queue.shift()();
+    if(i<5)assert(!/defending/.test(els.shield.className));
   }
-  assert.deepEqual(routes,['fase3.html']);
+  assert.deepEqual(routes,['fase3.html?v=4.1']);
   assert.equal(els.stars.textContent,'★★★★★');
   els.shield.click();
   assert.equal(queue.length,0);

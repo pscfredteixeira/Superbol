@@ -49,7 +49,7 @@
     score.textContent=round.hits+' / 5';
     stars.textContent='★★★★★☆☆☆☆☆'.slice(5-round.hits,10-round.hits);
   }
-  var field=get('field'),heroArt=get('hero-art'),villainArt=get('villain-art'),instruction=get('instruction-text'),flightTimer;
+  var field=get('field'),heroArt=get('hero-art'),defenseArt=get('defense-art'),villainArt=get('villain-art'),instruction=get('instruction-text'),flightTimer;
   function point(image,x,y,fallback){
     if(!image||!image.getBoundingClientRect||!field.getBoundingClientRect)return fallback;
     var f=field.getBoundingClientRect(),r=image.getBoundingClientRect();
@@ -58,16 +58,16 @@
   }
   function setPos(el,pos){el.style.left=pos.x+'%';el.style.top=pos.y+'%';}
   function enemy(){return point(villainArt,.45,.40,{x:82,y:46});}
-  function hero(){return point(heroArt,.81,.56,{x:30,y:58});}
+  function hero(){return point(returning?defenseArt:heroArt,returning ? .79 : .31,.55,{x:30,y:58});}
   function launch(){
+    returning=false;
+    shield.disabled=false;
+    shield.className='character hero shield-hero';
     shot.className='shot';
     setPos(shot,enemy());
     void shot.offsetWidth;
     shot.className='shot flying';
     setPos(shot,hero());
-    returning=false;
-    shield.disabled=false;
-    shield.className='character hero shield-hero';
   }
   function defend(){
     if(returning||round.hits>=5)return;
@@ -77,26 +77,32 @@
     round.hits++;
     draw();
     effect();
+    // Resolve the impact at the raised shield, even if the child taps early.
+    var impact=hero();
+    shot.className='shot';
+    setPos(shot,impact);
+    void shot.offsetWidth;
     shot.className='shot reflected';
     setPos(shot,enemy());
-    setPos(flash,hero());
+    setPos(flash,impact);
     flash.className='burst';
     instruction.textContent=round.hits===5?'Superdefesa! ★':'Boa! Toque no Superbol!';
     root.setTimeout(function(){
       flash.className='';
       if(round.hits===5){
-        root.location.replace('fase3.html');
+        root.location.replace('fase3.html?v=4.1');
       }else{
         instruction.textContent='Toque no Superbol para defender!';
         launch();
       }
-    },700);
+    },950);
   }
   shield.addEventListener('click',defend);
   city();draw();launch();
   // Once the graphics load, align the attack with the shield in its current layout.
   function realign(){if(!returning&&round.hits<5){if(heroArt.complete&&villainArt.complete)launch();}}
   if(heroArt.addEventListener)heroArt.addEventListener('load',realign);
+  if(defenseArt.addEventListener)defenseArt.addEventListener('load',realign);
   if(villainArt.addEventListener)villainArt.addEventListener('load',realign);
   if(root.addEventListener)root.addEventListener('resize',realign);
 })(window);
