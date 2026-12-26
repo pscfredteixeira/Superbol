@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102f62">
+<title>Superbol — Fase 1: A invasão das gelecas</title>
+<link rel="stylesheet" href="fase1.css">
+</head>
+<body>
+<main class="mission" aria-label="Fase 1 — A invasão das gelecas">
+  <header class="hud">
+    <a class="utility home" href="index.html" aria-label="Voltar ao menu">⌂</a>
+    <div class="stage-title"><span>SUPER<span class="gold">BOL</span></span><small>FASE 1</small></div>
+    <div class="score" aria-label="Progresso da missão"><span aria-hidden="true">★</span><b id="score" aria-live="polite">0 / 8</b></div>
+    <button class="utility" id="mute" aria-pressed="false" aria-label="Silenciar sons" type="button">🔊</button><button class="utility" id="voice" type="button" aria-label="Ouvir instruções" title="Ouvir instruções">💬</button>
+    <button class="utility" id="fullscreen" type="button" aria-label="Tela cheia" title="Tela cheia">⛶</button>
+  </header>
+  <div class="instruction"><span class="instruction-dot" aria-hidden="true"></span><strong>Toque nas gosmas roxas!</strong><span class="instruction-dot" aria-hidden="true"></span></div>
+  <div class="field" id="field">
+    <canvas id="city" width="960" height="540" aria-hidden="true"></canvas>
+    <aside class="character hero"><img src="assets/superbol.png" alt="Superbol"><span>SUPERBOL</span></aside>
+    <aside class="character villain"><img src="assets/geleca.png" alt="Geleca"><span>GELECA</span></aside>
+    <section class="arena" aria-label="Gosmas para estourar">
+      <div class="cell"><button class="slime" id="slime0" type="button" aria-label="Estourar gosma roxa 1" hidden><span class="blob" aria-hidden="true"><i class="eye left"></i><i class="eye right"></i><i class="smile"></i><i class="shine"></i></span></button><span class="pop" id="pop0" aria-hidden="true">★ +1</span></div>
+      <div class="cell"><button class="slime" id="slime1" type="button" aria-label="Estourar gosma roxa 2" hidden><span class="blob" aria-hidden="true"><i class="eye left"></i><i class="eye right"></i><i class="smile"></i><i class="shine"></i></span></button><span class="pop" id="pop1" aria-hidden="true">★ +1</span></div>
+      <div class="cell"><button class="slime" id="slime2" type="button" aria-label="Estourar gosma roxa 3" hidden><span class="blob" aria-hidden="true"><i class="eye left"></i><i class="eye right"></i><i class="smile"></i><i class="shine"></i></span></button><span class="pop" id="pop2" aria-hidden="true">★ +1</span></div>
+      <div class="cell"><button class="slime" id="slime3" type="button" aria-label="Estourar gosma roxa 4" hidden><span class="blob" aria-hidden="true"><i class="eye left"></i><i class="eye right"></i><i class="smile"></i><i class="shine"></i></span></button><span class="pop" id="pop3" aria-hidden="true">★ +1</span></div>
+      <div class="cell"><button class="slime" id="slime4" type="button" aria-label="Estourar gosma roxa 5" hidden><span class="blob" aria-hidden="true"><i class="eye left"></i><i class="eye right"></i><i class="smile"></i><i class="shine"></i></span></button><span class="pop" id="pop4" aria-hidden="true">★ +1</span></div>
+      <div class="cell"><button class="slime" id="slime5" type="button" aria-label="Estourar gosma roxa 6" hidden><span class="blob" aria-hidden="true"><i class="eye left"></i><i class="eye right"></i><i class="smile"></i><i class="shine"></i></span></button><span class="pop" id="pop5" aria-hidden="true">★ +1</span></div>
+    </section>
+  </div>
+  <footer class="mission-footer"><div class="stars" id="stars" aria-hidden="true">☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆</div><span>Salve a cidade!</span></footer>
+  <section class="victory" id="victory" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+    <div class="win">
+      <div class="trophy" aria-hidden="true">🏆</div><h1 id="victory-title">CIDADE SALVA!</h1>
+      <p>Você estourou as 8 gosmas!</p>
+      <img src="assets/superbol.png" alt="Superbol comemora a vitória">
+      <div class="win-actions"><button id="replay" class="play" type="button">↻ JOGAR DE NOVO</button><a class="secondary" href="index.html">MENU PRINCIPAL</a></div>
+    </div>
+  </section>
+</main>
+<script src="fase1.js"></script>
+</body>
+</html>
