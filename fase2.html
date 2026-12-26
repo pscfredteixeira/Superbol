@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102f62">
+<title>Superbol — Fase 2: O Superescudo</title>
+<link rel="stylesheet" href="fase1.css">
+<link rel="stylesheet" href="fase2.css"></head>
+<body>
+<main class="mission" aria-label="Fase 2 — O Superescudo">
+  <header class="hud">
+    <a class="utility home" href="index.html" aria-label="Voltar ao menu">⌂</a>
+    <div class="stage-title"><span>SUPER<span class="gold">BOL</span></span><small>FASE 2</small></div>
+    <div class="score" aria-label="Progresso da missão"><span aria-hidden="true">★</span><b id="score" aria-live="polite">0 / 5</b></div>
+    <button class="utility" id="mute" aria-pressed="false" aria-label="Silenciar sons" type="button">🔊</button><button class="utility" id="voice" type="button" aria-label="Ouvir instruções" title="Ouvir instruções">💬</button>
+    <button class="utility" id="fullscreen" type="button" aria-label="Tela cheia" title="Tela cheia">⛶</button>
+  </header>
+<div class="instruction">Toque no escudo para rebater!</div>
+  <div class="field" id="field">
+    <canvas id="city" width="960" height="540" aria-hidden="true"></canvas>
+    <aside class="character hero"><img src="assets/superbol.png" alt="Superbol"><span>SUPERBOL</span></aside>
+    <aside class="character villain"><img src="assets/geleca.png" alt="Geleca"><span>GELECA</span></aside>
+
+<div class="lane"><div id="shot" class="shot"><span class="blob"><i class="eye left"></i><i class="eye right"></i><i class="smile"></i><i class="shine"></i></span></div></div>
+<div id="flash" aria-hidden="true">★</div>
+</div>
+<footer><div id="stars" class="stars" aria-hidden="true"></div>
+<button id="shield" class="play" aria-label="Rebater com o superescudo"><span class="crest">⚡</span> SUPERESCUDO</button></footer>
+<section id="victory" class="victory" role="dialog" aria-modal="true" aria-label="Vitória" hidden>
+<div class="prize"><h1>CIDADE SALVA!</h1>
+<img src="assets/vitoria.jpg" alt="Superbol ergue o troféu com Pink Ball, o herói do X e o herói da faixa EC">
+<div><button id="replay" class="play">↻ JOGAR DE NOVO</button> <a href="index.html" class="secondary">MENU</a></div></div>
+</section></main><script src="fase2.js"></script></body></html>

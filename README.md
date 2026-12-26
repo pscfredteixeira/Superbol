@@ -3,7 +3,7 @@
 Jogo original de navegador para crianças em idade pré-escolar. Superbol precisa salvar a cidade das gosmas roxas de Geleca usando seu escudo e superbolas.
 
 ## Status atual
-[Jogar a primeira fase](https://pscfredteixeira.github.io/Superbol/). Toque ou clique nas oito gosmas roxas. Até três ficam visíveis por vez. Cada acerto rende uma estrela. Ao vencer, use Jogar de novo ou Menu principal. O alto-falante controla os efeitos e o balão de fala repete a instrução em navegadores compatíveis.
+[Jogar Superbol](https://pscfredteixeira.github.io/Superbol/). Toque ou clique nas oito gosmas roxas. Até três ficam visíveis por vez. Cada acerto rende uma estrela. Ao vencer, avance para [O Superescudo](https://pscfredteixeira.github.io/Superbol/fase2.html). Rebata cinco gosmas para revelar a ilustração da turma. A gosma aguarda o toque sem penalidade. Jogar de novo repete a fase atual. O alto-falante controla os efeitos e o balão de fala repete a instrução em navegadores compatíveis.
 
 Execute `node tests/round.cjs` para verificar a contagem, a vitória e o reinício.
 ## Objetivo do MVP
