@@ -1,0 +1,11 @@
+#target,#ball{position:absolute;transform:translate(-50%,-50%);padding:0;border:none;background:transparent}
+#target{width:31%;height:45%;border-radius:45%}
+#target img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 3px rgba(42,21,65,.4))}
+#ball{font-size:11vmin;pointer-events:none;line-height:1;text-shadow:0 0 10px gold}
+#ball.kick{transition:left .42s linear,top .42s ease-out,transform .42s linear;transform:translate(-50%,-50%) rotate(540deg)}
+#flash{margin:-8vmin 0 0 -6vmin;pointer-events:none}
+#party{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+#party i{position:absolute;top:-20px;width:9px;height:16px;animation:fall 2.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(650deg)}}
+@media(orientation:portrait){.field .hero{width:29%;height:40%;left:0}.field .hero span{display:none}#target{width:39%;height:35%}}
+@media(prefers-reduced-motion:reduce){#party i{animation:none}#ball.kick{transition:none}}
