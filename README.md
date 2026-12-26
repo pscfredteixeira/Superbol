@@ -2,6 +2,9 @@
 
 Jogo original de navegador para crianças em idade pré-escolar. Superbol precisa salvar a cidade das gosmas roxas de Geleca usando seu escudo e superbolas.
 
+## Status atual
+Menu principal publicado como prévia de design, antes da implementação das fases. O botão Jogar abre um aviso de que a aventura está em preparação; Ouvir história usa a voz do navegador quando disponível. Os personagens foram adaptados para a página pública sem dados pessoais.
+
 ## Objetivo do MVP
 Uma aventura curta de três fases, com comandos de um toque, personagens grandes, instruções em português, recompensas visuais, sem cronômetro punitivo, vidas limitadas, anúncios, compras, cadastro ou coleta de dados. Prioridade: tablets Android antigos em modo paisagem, com suporte também a telas verticais e computador.
 

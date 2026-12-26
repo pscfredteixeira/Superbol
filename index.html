@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102f62">
+<meta name="description" content="Superbol: A invasão de Geleca. Uma aventura de super-heróis para jogar com um toque.">
+<title>Superbol — A Invasão de Geleca</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" aria-label="Superbol: A invasão de Geleca">
+<div class="sky" aria-hidden="true"><div class="moon"></div><div class="rays"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span><div class="cloud c1"></div><div class="cloud c2"></div><div class="skyline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ground"></div></div>
+<header class="controls"><button id="sound" class="utility" type="button" aria-label="Ouvir a história" title="Ouvir a história"><span aria-hidden="true">🔊</span></button><button id="full" class="utility" type="button" aria-label="Tela cheia" title="Tela cheia"><span aria-hidden="true">⛶</span></button></header>
+<section class="title-area">
+  <div class="emblem" aria-hidden="true">⚽<span>⚡</span></div>
+  <h1><span class="super">SUPER</span><span class="bol">BOL</span></h1>
+  <p class="subtitle">A INVASÃO DE GELECA</p>
+</section>
+<section class="character hero"><img src="assets/superbol.png" alt="Superbol, herói com capacete de bola, capa vermelha e escudo com raio"><span class="name hero-name">SUPERBOL</span></section>
+<section class="character villain"><img src="assets/geleca.png" alt="Geleca, vilão roxo feito de gosma com armadura e capa vermelha"><span class="name villain-name">GELECA</span></section>
+<section class="actions"><button id="play" class="play" type="button"><span aria-hidden="true">▶</span> JOGAR</button><button id="story" class="story" type="button">🔊 Ouvir história</button><span class="progress-note">A aventura está chegando!</span></section>
+<div id="dialog" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="message"><img src="assets/superbol.png" alt=""><h2 id="dialog-title">VAMOS SALVAR A CIDADE!</h2><p id="dialog-text">A primeira missão ainda está em preparação. Em breve você poderá jogar!</p><button id="close" class="play close" type="button">VOLTAR</button></div></div>
+</main>
+<script src="menu.js"></script>
+</body>
+</html>
